@@ -1,0 +1,23 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testes das regras (Python, só biblioteca padrão)
+        run: python3 -m unittest discover -s apps/api/tests -v
+      - name: Sintaxe da API FastAPI
+        run: python3 -m py_compile apps/api/app/*.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Testes das regras (TypeScript, mesmos números)
+        run: npm run test -w apps/web
+      - name: Build do dashboard
+        run: npm run build
