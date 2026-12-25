@@ -212,18 +212,18 @@ export default function App() {
             <section className="panel">
               <h2>Alertas gerados</h2>
               <div className="table-wrap">
-                <table>
+                <table className="alert-table">
                   <thead><tr><th>Revenda</th><th>Produto</th><th>Site</th><th>Anúncio</th><th>Diferença</th><th>Severidade</th><th>Aviso para</th></tr></thead>
                   <tbody>
                     {audit.infractions.map((i, idx) => (
                       <tr key={idx}>
-                        <td>{i.resellerName}<span className="muted block">{i.marketplace}</span></td>
-                        <td>{i.productName}</td>
-                        <td>{brl(i.sitePrice)}</td>
-                        <td>{brl(i.listedPrice)}</td>
-                        <td className={i.diffPct < 0 ? "down" : "up"}>{pct(i.diffPct)}</td>
-                        <td><span className={`badge ${i.severity}`}>{i.severity}</span></td>
-                        <td>{i.alertTo}<span className="muted block">{i.alertStatus}</span></td>
+                        <td data-label="Revenda">{i.resellerName}<span className="muted block">{i.marketplace}</span></td>
+                        <td data-label="Produto">{i.productName}</td>
+                        <td data-label="Preço no site">{brl(i.sitePrice)}</td>
+                        <td data-label="Preço do anúncio">{brl(i.listedPrice)}</td>
+                        <td data-label="Diferença" className={i.diffPct < 0 ? "down" : "up"}>{pct(i.diffPct)}</td>
+                        <td data-label="Severidade"><span className={`badge ${i.severity}`}>{i.severity}</span></td>
+                        <td data-label="Aviso para"><span>{i.alertTo}<span className="muted block">{i.alertStatus}</span></span></td>
                       </tr>
                     ))}
                   </tbody>
